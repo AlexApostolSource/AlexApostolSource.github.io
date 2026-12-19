@@ -9,11 +9,13 @@ export const approach = {
         'El logging, la red o la sesión que he construido no nacieron en un proyecto vacío: entraron en código legacy que ya usaba mucha gente y que no se podía parar.',
         'Para hacerlo busco un punto de enlace en el código antiguo, pongo ahí una abstracción y redirijo las llamadas a la implementación nueva detrás de un feature flag. Si algo falla, se vuelve a la anterior. Cuando la nueva demuestra ser estable, se borra la antigua.',
         'Es la técnica conocida como Branch by Abstraction.',
+        'Siempre que puedo, lo nuevo va en su propio paquete de Swift Package Manager. Así lo pueden reutilizar otros proyectos y otros paquetes, se ve con claridad de qué depende y sus tests se ejecutan de forma aislada.',
       ],
       en: [
         "The logging, networking and session work I've done didn't start in an empty project. It went into legacy code that many people already used and that couldn't be put on hold.",
         'To do that, I find a seam in the old code, put an abstraction there and redirect calls to the new implementation behind a feature flag. If something fails, we switch back. Once the new one proves stable, the old one is deleted.',
         'The technique is known as Branch by Abstraction.',
+        'Whenever I can, the new code goes into its own Swift Package Manager package. Other projects and packages can reuse it, its dependencies are easy to see and its tests run in isolation.',
       ],
     },
     diagram: {
@@ -21,7 +23,7 @@ export const approach = {
       seam: { es: 'Abstracción', en: 'Abstraction' },
       flag: { es: 'Feature flag', en: 'Feature flag' },
       old: { es: 'Código antiguo', en: 'Old code' },
-      next: { es: 'Código nuevo', en: 'New code' },
+      next: { es: 'Paquete nuevo', en: 'New package' },
       hint: { es: 'Pulsa el flag para cambiar de uno a otro.', en: 'Flip the flag to switch between them.' },
     },
   },
