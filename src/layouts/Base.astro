@@ -54,9 +54,10 @@ const hasArticles = (await getArticles(lang)).length > 0;
         <nav aria-label={t.nav}>
           <a href={`${home}#${lang === 'es' ? 'experiencia' : 'experience'}`}>{t.experience}</a>
           <a href={`${home}#${lang === 'es' ? 'proyectos' : 'projects'}`}>{t.projects}</a>
+          <a href={`${home}#${lang === 'es' ? 'formacion' : 'education'}`}>{t.education}</a>
           {hasArticles && <a href={articlesPath(lang)}>{t.articles}</a>}
-          <a class="lang" href={alternate ?? homePath(other)} lang={other} hreflang={other}>{t.switchTo}</a>
         </nav>
+        <a class="lang" href={alternate ?? homePath(other)} lang={other} hreflang={other}>{t.switchTo}</a>
       </div>
     </header>
     <main id="main"><slot /></main>

@@ -54,10 +54,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Cabecera y pie */
 .site-header { background: var(--petrol); color: #fff; }
-.site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.1rem; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 1.1rem; }
 .site-header a { color: #fff; text-decoration: none; padding-block: 0.35rem; }
 .site-header a:hover { text-decoration: underline; }
-.brand { font-weight: 700; font-stretch: 115%; }
+.brand { margin-right: auto; font-weight: 700; font-stretch: 115%; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .site-header .lang { color: var(--mist); }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
@@ -136,6 +136,11 @@ a:hover { text-decoration-thickness: 2px; }
 .job-body li::marker { color: var(--muted); }
 .job-body { max-width: 44rem; }
 
+.year { color: var(--muted); font-size: 1.3rem; font-weight: 650; line-height: 1.12; }
+.school { margin-top: 0.4rem; color: var(--muted); }
+.school + p { margin-top: 0.4rem; }
+.background-section { padding-top: 0; }
+
 /* Proyectos */
 .projects { background: var(--bg-2); }
 .stalvia { display: grid; gap: 2.5rem 4rem; margin-top: 2.5rem; align-items: center; }
@@ -201,7 +206,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 48rem) {
   .jobs > li { grid-template-columns: 17rem 1fr; }
   .repos li { grid-template-columns: 11rem 1fr auto; align-items: baseline; }
-  .background { grid-template-columns: repeat(3, 1fr); }
+  .background { grid-template-columns: repeat(2, 1fr); }
   .stalvia { grid-template-columns: 1fr auto; }
   .shots img { width: clamp(10rem, 18vw, 15rem); }
 }
@@ -209,8 +214,10 @@ a:hover { text-decoration-thickness: 2px; }
   .approach { grid-template-columns: 1.05fr 1fr; }
   .hero-grid { grid-template-columns: 1.05fr 1fr; align-items: center; }
 }
+@media (max-width: 40rem) {
+  .site-header nav { order: 1; width: 100%; gap: 0 1.1rem; font-size: 0.95rem; }
+}
 @media (max-width: 26rem) {
-  .site-header nav { gap: 0 1rem; font-size: 0.95rem; }
   .modules { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

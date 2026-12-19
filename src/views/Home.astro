@@ -7,7 +7,7 @@ import ArticleList from '../components/ArticleList.astro';
 import portrait from '../assets/alex-apostol.jpg';
 import budget from '../assets/stalvia-budget.jpg';
 import movements from '../assets/stalvia-movements.jpg';
-import { background, intro, jobs, links, repos, sections, stalvia } from '../data/profile';
+import { background, education, intro, jobs, links, repos, sections, stalvia } from '../data/profile';
 import { getArticles } from '../lib/articles';
 import { articlesPath, homePath, otherLang, ui, type Lang } from '../lib/i18n';
 
@@ -97,7 +97,25 @@ const articles = (await getArticles(lang)).slice(0, 3);
     </div>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section" id={lang === 'es' ? 'formacion' : 'education'}>
+    <h2>{t.education}</h2>
+    <ol class="jobs">
+      {
+        education.map((item) => (
+          <li>
+            <p class="year">{item.year}</p>
+            <div class="job-body">
+              <h3>{item.title[lang]}</h3>
+              <p class="school">{item.school}</p>
+              {item.note && <p>{item.note[lang]}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section background-section">
     <h2>{sections.background[lang]}</h2>
     <div class="background">
       {

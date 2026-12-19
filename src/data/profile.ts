@@ -238,6 +238,37 @@ export const repos: { name: string; tech: string; body: Text }[] = [
   },
 ];
 
+export const education: { year: string; title: Text; school: string; note?: Text }[] = [
+  {
+    year: '2025',
+    title: {
+      es: 'CFGS Desarrollo de Aplicaciones Web (DAW)',
+      en: 'Higher Technical Degree in Web Application Development (DAW)',
+    },
+    school: 'IES Abastos, Valencia',
+    note: {
+      es: 'A distancia, mientras trabajaba a jornada completa como Senior iOS Engineer.',
+      en: 'Distance learning, completed while working full time as a Senior iOS Engineer.',
+    },
+  },
+  {
+    year: '2019',
+    title: {
+      es: 'CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)',
+      en: 'Higher Technical Degree in Multiplatform Application Development (DAM)',
+    },
+    school: 'IES Jaume II el Just, Tavernes de la Valldigna',
+  },
+  {
+    year: '2016',
+    title: {
+      es: 'CFGM Sistemas Microinformáticos y Redes',
+      en: 'Technical Degree in Microcomputer Systems and Networks',
+    },
+    school: 'Academia Almi, Tavernes de la Valldigna',
+  },
+];
+
 export const background: { title: Text; items: { es: string[]; en: string[] } }[] = [
   {
     title: { es: 'Especialidades', en: 'Specialities' },
@@ -257,21 +288,6 @@ export const background: { title: Text; items: { es: string[]; en: string[] } }[
         'Observability, caching and failure recovery',
         'Design systems in UIKit and SwiftUI',
         'AI agents, skills and team-wide setup',
-      ],
-    },
-  },
-  {
-    title: { es: 'Formación', en: 'Education' },
-    items: {
-      es: [
-        'CFGS Desarrollo de Aplicaciones Web, 2025',
-        'CFGS Desarrollo de Aplicaciones Multiplataforma, 2019',
-        'CFGM Sistemas Microinformáticos y Redes, 2016',
-      ],
-      en: [
-        'Higher Technical Degree, Web Application Development, 2025',
-        'Higher Technical Degree, Multiplatform Application Development, 2019',
-        'Technical Degree, Microcomputer Systems and Networks, 2016',
       ],
     },
   },
