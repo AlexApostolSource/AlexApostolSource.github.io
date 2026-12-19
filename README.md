@@ -19,7 +19,7 @@ Portfolio y blog técnico en español e inglés, hecho con [Astro](https://astro
 
 El repositorio es público: un borrador subido no sale en la web, pero sí se puede leer en GitHub.
 
-Temas: `software`, `architecture`, `patterns`, `solid`, `best-practices`, `workflows`, `experiences`. Se editan en `src/data/topics.ts`.
+Temas: `software`, `architecture`, `patterns`, `solid`, `best-practices`, `refactoring`, `ai`, `workflows`, `experiences`. Se editan en `src/data/topics.ts`.
 
 Para traducir un artículo, crea otro con **el mismo nombre de archivo** en la carpeta del otro idioma. La web los enlaza sola.
 
@@ -28,6 +28,7 @@ La sección de artículos no aparece en el menú hasta que haya uno publicado en
 ## Dónde está cada cosa
 
 - `src/data/profile.ts`: textos del perfil, experiencia, proyectos y enlaces
+- `src/data/approach.ts`: sección «Cómo trabajo»
 - `src/lib/i18n.ts`: textos de la interfaz y rutas
 - `src/styles/global.css`: colores, tipografía y estilos
 - `astro.config.mjs`: dominio de la web (`site`)

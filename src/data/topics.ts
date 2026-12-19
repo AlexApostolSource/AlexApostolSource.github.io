@@ -4,6 +4,8 @@ export const topicIds = [
   'patterns',
   'solid',
   'best-practices',
+  'refactoring',
+  'ai',
   'workflows',
   'experiences',
 ] as const;
@@ -16,6 +18,8 @@ export const topics: Record<TopicId, { es: string; en: string }> = {
   patterns: { es: 'Patrones de diseño', en: 'Design patterns' },
   solid: { es: 'SOLID', en: 'SOLID' },
   'best-practices': { es: 'Buenas prácticas', en: 'Best practices' },
+  refactoring: { es: 'Refactor', en: 'Refactoring' },
+  ai: { es: 'IA', en: 'AI' },
   workflows: { es: 'Workflows', en: 'Workflows' },
   experiences: { es: 'Experiencias', en: 'Experiences' },
 };

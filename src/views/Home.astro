@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ModuleStack from '../components/ModuleStack.astro';
+import Approach from '../components/Approach.astro';
 import ArticleList from '../components/ArticleList.astro';
 import portrait from '../assets/alex-apostol.jpg';
 import budget from '../assets/stalvia-budget.jpg';
@@ -30,6 +31,8 @@ const articles = (await getArticles(lang)).slice(0, 3);
       <ModuleStack lang={lang} />
     </div>
   </section>
+
+  <Approach lang={lang} />
 
   {
     articles.length > 0 && (

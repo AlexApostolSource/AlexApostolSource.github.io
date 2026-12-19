@@ -1,0 +1,41 @@
+---
+import { approach } from '../data/approach';
+import { links } from '../data/profile';
+import type { Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const { refactor, ai } = approach;
+const d = refactor.diagram;
+---
+
+<section class="wrap section" id={approach.id[lang]}>
+  <h2>{approach.title[lang]}</h2>
+  <div class="approach">
+    <div class="approach-text">
+      <h3>{refactor.title[lang]}</h3>
+      {refactor.body[lang].map((p) => <p>{p}</p>)}
+    </div>
+    <div class="switchover">
+      <div class="node">{d.caller[lang]}</div>
+      <div class="pipe"></div>
+      <div class="node seam">
+        <span>{d.seam[lang]}</span>
+        <label><input type="checkbox" role="switch" checked />{d.flag[lang]}</label>
+      </div>
+      <div class="branches">
+        <div class="node old">{d.old[lang]}</div>
+        <div class="node next">{d.next[lang]}</div>
+      </div>
+      <p>{d.hint[lang]}</p>
+    </div>
+  </div>
+  <div class="approach ai">
+    <div class="approach-text">
+      <h3>{ai.title[lang]}</h3>
+      <p>{ai.body[lang]}</p>
+      <p><a href={`${links.github}/AIContext`}>{ai.example[lang]}</a></p>
+    </div>
+    <dl>
+      {ai.items.map((item) => <div><dt>{item.name[lang]}</dt><dd>{item.detail[lang]}</dd></div>)}
+    </dl>
+  </div>
+</section>

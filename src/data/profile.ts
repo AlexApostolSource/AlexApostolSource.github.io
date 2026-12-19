@@ -244,15 +244,19 @@ export const background: { title: Text; items: { es: string[]; en: string[] } }[
     items: {
       es: [
         'Clean Architecture, modularización y diseño de SDK',
+        'Refactor y migración de código legacy',
         'Swift Concurrency, Combine y GCD',
         'Observabilidad, caché y recuperación ante fallos',
         'Sistemas de diseño en UIKit y SwiftUI',
+        'Agentes de IA, skills y su configuración en equipo',
       ],
       en: [
         'Clean Architecture, modularisation and SDK design',
+        'Legacy code refactoring and migration',
         'Swift Concurrency, Combine and GCD',
         'Observability, caching and failure recovery',
         'Design systems in UIKit and SwiftUI',
+        'AI agents, skills and team-wide setup',
       ],
     },
   },
