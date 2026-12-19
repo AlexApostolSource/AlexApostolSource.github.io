@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ModuleStack from '../components/ModuleStack.astro';
+import ArticleList from '../components/ArticleList.astro';
+import budget from '../assets/stalvia-budget.jpg';
+import movements from '../assets/stalvia-movements.jpg';
+import { background, intro, jobs, links, repos, sections, stalvia } from '../data/profile';
+import { getArticles } from '../lib/articles';
+import { articlesPath, homePath, otherLang, ui, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const articles = (await getArticles(lang)).slice(0, 3);
+---
+
+<Base lang={lang} title="Alex Apostol · Senior iOS Engineer" description={intro.seo[lang]} alternate={homePath(otherLang(lang))}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>{intro.headline[lang]}</h1>
+        <p>{intro.body[lang]}</p>
+        <p class="hero-links">
+          <a class="button" href={links.linkedin}>LinkedIn</a>
+          <a href={links.github}>GitHub</a>
+          <a href={`mailto:${links.email}`}>Email</a>
+        </p>
+      </div>
+      <ModuleStack lang={lang} />
+    </div>
+  </section>
+
+  {
+    articles.length > 0 && (
+      <section class="wrap section">
+        <div class="section-head">
+          <h2>{t.latest}</h2>
+          <a href={articlesPath(lang)}>{t.allArticles}</a>
+        </div>
+        <ArticleList lang={lang} articles={articles} heading="h3" />
+      </section>
+    )
+  }
+
+  <section class="wrap section" id={lang === 'es' ? 'experiencia' : 'experience'}>
+    <h2>{t.experience}</h2>
+    <ol class="jobs">
+      {
+        jobs.map((job) => (
+          <li>
+            <div class="job-head">
+              <h3>{job.company}</h3>
+              <p>{job.client !== job.company && job.client}</p>
+              <p class="period">{job.period[lang]}</p>
+            </div>
+            <div class="job-body">
+              <p class="role">{job.role[lang]}</p>
+              <p>{job.summary[lang]}</p>
+              <ul>{job.points[lang].map((point) => <li>{point}</li>)}</ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section projects" id={lang === 'es' ? 'proyectos' : 'projects'}>
+    <div class="wrap">
+      <h2>{t.projects}</h2>
+      <div class="stalvia">
+        <div class="stalvia-text">
+          <h3>{sections.stalvia}</h3>
+          {stalvia.body[lang].map((p) => <p>{p}</p>)}
+          <p><a class="button" href={stalvia.url}>{stalvia.cta[lang]}</a></p>
+        </div>
+        <div class="shots">
+          <Image src={budget} alt={stalvia.alt[lang][0]!} widths={[240, 480, 720]} sizes="240px" />
+          <Image src={movements} alt={stalvia.alt[lang][1]!} widths={[240, 480, 720]} sizes="240px" />
+        </div>
+      </div>
+      <h3 class="repos-title">{sections.openSource[lang]}</h3>
+      <ul class="repos">
+        {
+          repos.map((repo) => (
+            <li>
+              <a href={`${links.github}/${repo.name}`}>{repo.name}</a>
+              <p>{repo.body[lang]}</p>
+              <span>{repo.tech}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>{sections.background[lang]}</h2>
+    <div class="background">
+      {
+        background.map((group) => (
+          <div>
+            <h3>{group.title[lang]}</h3>
+            <ul>{group.items[lang].map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>{sections.contactTitle[lang]}</h2>
+      <p>{sections.contactBody[lang]}</p>
+      <p><a class="mail" href={`mailto:${links.email}`}>{links.email}</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { getArticles } from '../lib/articles';
+import { articlesPath, homePath, otherLang, rssPath, ui, type Lang } from '../lib/i18n';
+import { links } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Misma página en el otro idioma. Sin ella, el selector lleva al inicio. */
+  alternate?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { lang, title, description, alternate, type = 'website', noindex = false } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const home = homePath(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+// El enlace a Artículos aparece solo cuando hay alguno publicado.
+const hasArticles = (await getArticles(lang)).length > 0;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0d3547" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(Astro.url.pathname)} />}
+    {alternate && <link rel="alternate" hreflang={lang} href={abs(Astro.url.pathname)} />}
+    {alternate && <link rel="alternate" hreflang={other} href={abs(alternate)} />}
+    <link rel="alternate" type="application/rss+xml" title={`Alex Apostol · ${t.articles}`} href={rssPath(lang)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={home}>Alex Apostol</a>
+        <nav aria-label={t.nav}>
+          <a href={`${home}#${lang === 'es' ? 'experiencia' : 'experience'}`}>{t.experience}</a>
+          <a href={`${home}#${lang === 'es' ? 'proyectos' : 'projects'}`}>{t.projects}</a>
+          {hasArticles && <a href={articlesPath(lang)}>{t.articles}</a>}
+          <a class="lang" href={alternate ?? homePath(other)} lang={other} hreflang={other}>{t.switchTo}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Alex Apostol</span>
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        {hasArticles && <a href={rssPath(lang)}>RSS</a>}
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { stack } from '../data/profile';
+import type { Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+// Radios nativos: funciona con teclado y sin JavaScript. La regla de cada panel se genera aquí.
+const rules = stack.modules
+  .map((m) => `.stack:has(#m-${m.id}:checked) [data-detail="${m.id}"]{visibility:visible}`)
+  .join('');
+---
+
+<fieldset class="stack">
+  <legend>{stack.legend[lang]}</legend>
+  <div class="slab slab-top">{stack.top[lang]}</div>
+  <div class="modules">
+    {
+      stack.modules.map((m, i) => (
+        <label class="module" style={`--i:${i}`}>
+          <input type="radio" name="module" id={`m-${m.id}`} checked={i === 0} aria-describedby={`d-${m.id}`} />
+          <span>{m.name[lang]}</span>
+        </label>
+      ))
+    }
+  </div>
+  <div class="slab slab-base">{stack.base[lang]}</div>
+  <div class="details">
+    {stack.modules.map((m) => <p data-detail={m.id} id={`d-${m.id}`}>{m.detail[lang]}</p>)}
+  </div>
+</fieldset>
+<style is:inline set:html={rules}></style>

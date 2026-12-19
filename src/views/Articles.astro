@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { topicIds, topics, type TopicId } from '../data/topics';
+import { getArticles } from '../lib/articles';
+import { articlesPath, otherLang, rssPath, topicPath, ui, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; topic?: TopicId }
+const { lang, topic } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const all = await getArticles(lang);
+const shown = topic ? all.filter((a) => a.data.topic === topic) : all;
+const used = topicIds.filter((id) => all.some((a) => a.data.topic === id));
+const topicInOther = topic && (await getArticles(other)).some((a) => a.data.topic === topic);
+const alternate = topicInOther ? topicPath(other, topic) : articlesPath(other);
+const title = topic ? topics[topic][lang] : t.articles;
+---
+
+<Base lang={lang} title={`${title} · Alex Apostol`} description={t.articlesIntro} alternate={alternate} noindex={all.length === 0}>
+  <div class="wrap page">
+    <h1>{title}</h1>
+    {!topic && <p class="lead">{t.articlesIntro}</p>}
+    {
+      all.length === 0 ? (
+        <p>{t.empty}</p>
+      ) : (
+        <>
+          <nav class="topics" aria-label={t.topics}>
+            <a href={articlesPath(lang)} aria-current={topic ? undefined : 'page'}>{t.all}</a>
+            {used.map((id) => (
+              <a href={topicPath(lang, id)} aria-current={id === topic ? 'page' : undefined}>{topics[id][lang]}</a>
+            ))}
+          </nav>
+          <ArticleList lang={lang} articles={shown} />
+          <p><a href={rssPath(lang)}>{t.rss}</a></p>
+        </>
+      )
+    }
+  </div>
+</Base>

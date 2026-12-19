@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { topics } from '../data/topics';
+import { getArticles, slugOf, type Article } from '../lib/articles';
+import { articlePath, articlesPath, formatDate, otherLang, topicPath, ui, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; article: Article }
+const { lang, article } = Astro.props;
+const { data } = article;
+const t = ui[lang];
+const other = otherLang(lang);
+const slug = slugOf(article);
+const translated = (await getArticles(other)).some((a) => slugOf(a) === slug);
+const { Content } = await render(article);
+---
+
+<Base
+  lang={lang}
+  title={`${data.title} · Alex Apostol`}
+  description={data.description}
+  alternate={translated ? articlePath(other, slug) : undefined}
+  type="article"
+>
+  <article class="wrap page article">
+    <header>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+      <p class="meta">
+        <time datetime={data.date.toISOString()}>{formatDate(data.date, lang)}</time>
+        {data.updated && <span>{t.updated} <time datetime={data.updated.toISOString()}>{formatDate(data.updated, lang)}</time></span>}
+        <a href={topicPath(lang, data.topic)}>{topics[data.topic][lang]}</a>
+        {data.draft && <span class="draft">{t.draft}</span>}
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="back"><a href={articlesPath(lang)}>{t.allArticles}</a></p>
+  </article>
+</Base>

@@ -1,0 +1,9 @@
+---
+import ArticlePage from '../../../views/ArticlePage.astro';
+import { articleStaticPaths } from '../../../lib/articles';
+
+export const getStaticPaths = () => articleStaticPaths('en');
+const { article } = Astro.props;
+---
+
+<ArticlePage lang="en" article={article} />
