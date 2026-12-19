@@ -130,6 +130,8 @@ a:hover { text-decoration-thickness: 2px; }
 .background h3 { margin-bottom: 1rem; }
 
 .contact { background: var(--petrol); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); }
+.contact .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
+.portrait { width: 10rem; aspect-ratio: 1; border-radius: 4px; }
 .contact p { margin-top: 0.75rem; color: var(--mist); }
 .contact .mail { color: #fff; font-size: clamp(1.25rem, 3.4vw, 2rem); font-weight: 600; }
 

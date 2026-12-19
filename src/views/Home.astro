@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ModuleStack from '../components/ModuleStack.astro';
 import ArticleList from '../components/ArticleList.astro';
+import portrait from '../assets/alex-apostol.jpg';
 import budget from '../assets/stalvia-budget.jpg';
 import movements from '../assets/stalvia-movements.jpg';
 import { background, intro, jobs, links, repos, sections, stalvia } from '../data/profile';
@@ -109,9 +110,12 @@ const articles = (await getArticles(lang)).slice(0, 3);
 
   <section class="contact">
     <div class="wrap">
-      <h2>{sections.contactTitle[lang]}</h2>
-      <p>{sections.contactBody[lang]}</p>
-      <p><a class="mail" href={`mailto:${links.email}`}>{links.email}</a></p>
+      <Image class="portrait" src={portrait} alt="Alex Apostol" quality={90} />
+      <div>
+        <h2>{sections.contactTitle[lang]}</h2>
+        <p>{sections.contactBody[lang]}</p>
+        <p><a class="mail" href={`mailto:${links.email}`}>{links.email}</a></p>
+      </div>
     </div>
   </section>
 </Base>
